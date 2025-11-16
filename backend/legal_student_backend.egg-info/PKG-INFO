@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: legal-student-backend
+Version: 0.1.0
+Summary: FastAPI service powering the Law Student / Junior Lawyer Copilot
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.111.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: pydantic-settings>=2.2.1
+Requires-Dist: sqlmodel>=0.0.18
+Requires-Dist: asyncpg>=0.29.0
+Requires-Dist: psycopg[binary,pool]>=3.1.19
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: redis>=5.0.4
+Requires-Dist: tenacity>=9.0.0
+Requires-Dist: structlog>=24.1.0
+Provides-Extra: dev
+Requires-Dist: ruff>=0.5.0; extra == "dev"
+Requires-Dist: pytest>=8.2.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.7; extra == "dev"
+Requires-Dist: mypy>=1.10.0; extra == "dev"
+
+# Legal Student Backend
+
+FastAPI service that orchestrates retrieval, Gemini agent workflows, and analytics for the Law Student / Junior Lawyer Copilot.
+
+## Quickstart
+1. Create and activate a Python 3.10+ virtual environment.
+2. Install dependencies:
+   ```bash
+   pip install -e .[dev]
+   ```
+3. Copy `.env.example` to `.env` and fill in secrets (Gemini API key, Postgres URL, Redis URL).
+4. Run the development server:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+5. Visit `http://localhost:8000/health` to confirm the service is running.
+
+## Project structure
+```
+app/
+  api/          # FastAPI routers
+  core/         # configuration, logging, dependencies
+  services/     # retrieval, agents, learning logic
+  models/       # SQLModel ORM entities
+  schemas/      # Pydantic request/response models
+```
