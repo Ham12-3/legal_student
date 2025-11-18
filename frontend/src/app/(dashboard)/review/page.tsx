@@ -27,56 +27,84 @@ export default function ReviewPage() {
   };
 
   return (
-    <section className="space-y-4">
-      <header className="space-y-1">
-        <h2 className="text-2xl font-bold">Review (Supervisor)</h2>
-        <p className="text-slate-600">Upload or paste a draft for partner-style comments.</p>
+    <section className="space-y-7">
+      <header className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="pill">Supervisor</span>
+          <span className="pill">Partner-style edits</span>
+          <span className="pill">Track revisions</span>
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Drop in a draft, receive smart, actionable review.</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Give the Supervisor a working title and the draft text. You get a concise summary plus
+            issue-by-issue comments with severity and status.
+          </p>
+        </div>
       </header>
-      <form onSubmit={handleReview} className="space-y-2">
-        <label className="block text-sm font-semibold text-slate-700">
+
+      <form onSubmit={handleReview} className="panel rounded-3xl p-5 lg:p-6 space-y-4">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">Draft intake</p>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Upload or paste text for review.</h3>
+          </div>
+          <span className="pill">Ready</span>
+        </div>
+        <label className="block text-sm font-semibold text-slate-800 dark:text-slate-100">
           Title
           <input
-            className="mt-1 w-full rounded-lg border border-slate-300 p-2"
+            className="input-base mt-2"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
         </label>
-        <label className="block text-sm font-semibold text-slate-700">
+        <label className="block text-sm font-semibold text-slate-800 dark:text-slate-100">
           Draft text
           <textarea
-            className="mt-1 w-full rounded-lg border border-slate-300 p-3"
+            className="input-base mt-2"
             rows={6}
             value={draftText}
             onChange={(e) => setDraftText(e.target.value)}
           />
         </label>
-        <button
-          type="submit"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
-          disabled={loading}
-        >
+        <button type="submit" className="btn-primary" disabled={loading}>
           {loading ? "Reviewing..." : "Request review"}
         </button>
-      </form>
-      {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      {result && (
-        <div className="space-y-3 rounded-2xl border border-slate-200 p-4">
-          <div>
-            <h3 className="text-lg font-semibold">Summary</h3>
-            <p className="text-slate-700">{result.summary}</p>
+        {error && (
+          <div className="rounded-2xl border border-red-200/80 bg-red-50/80 p-3 text-sm text-red-700 dark:border-red-800/60 dark:bg-red-950/60 dark:text-red-200">
+            {error}
           </div>
-          <div>
-            <h3 className="text-lg font-semibold">Comments</h3>
-            <ul className="space-y-2 text-sm text-slate-700">
+        )}
+      </form>
+
+      {result && (
+        <div className="grid gap-4 lg:grid-cols-[1.05fr,0.95fr]">
+          <div className="panel rounded-3xl p-5 lg:p-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Summary</h3>
+              <span className="pill">Supervisor</span>
+            </div>
+            <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{result.summary}</p>
+          </div>
+          <div className="panel rounded-3xl p-5 lg:p-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Comments</h3>
+              <span className="pill">Severity + status</span>
+            </div>
+            <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-200">
               {result.comments.map((c) => (
-                <li key={c.id} className="rounded-lg border border-slate-200 p-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold">{c.section}</span>
-                    <span className="text-xs uppercase tracking-wide text-slate-500">
+                <li
+                  key={c.id}
+                  className="rounded-2xl border border-white/60 bg-white/70 p-3 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-900/60"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-slate-900 dark:text-white">{c.section}</span>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
                       {c.severity} · {c.status}
                     </span>
                   </div>
-                  <p className="mt-1">{c.comment}</p>
+                  <p className="mt-2 text-slate-700 dark:text-slate-200">{c.comment}</p>
                 </li>
               ))}
             </ul>

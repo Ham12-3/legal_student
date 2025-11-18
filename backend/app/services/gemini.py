@@ -54,3 +54,41 @@ class GeminiClient:
                 },
             )
         return response.json()
+
+    async def embed_text(
+        self,
+        *,
+        model: str,
+        text: str,
+    ) -> List[float]:
+        """
+        Call `models.embedContent` to obtain a single embedding vector.
+
+        This is intentionally simple and can be swapped for batch requests later.
+        """
+        params = {"key": self.api_key}
+        payload: Dict[str, Any] = {
+            "content": {"parts": [{"text": text}]},
+        }
+        url = self._build_url(f"models/{model}:embedContent")
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            response = await client.post(url, params=params, json=payload)
+        if response.status_code >= 400:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail={
+                    "message": "Gemini embedding request failed",
+                    "status_code": response.status_code,
+                    "payload": response.json(),
+                },
+            )
+        data = response.json()
+        # Response shape: { "embedding": { "values": [...] } }
+        embedding = data.get("embedding", {})
+        values = embedding.get("values")
+        if not isinstance(values, list):
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail={"message": "Invalid embedding response from Gemini"},
+            )
+        return [float(v) for v in values]

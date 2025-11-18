@@ -1,7 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List
+from math import sqrt
+from typing import List, Optional
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.db import async_session
+from app.models.document import DocumentChunk
+from app.services.gemini import GeminiClient
 
 
 @dataclass
@@ -12,53 +20,89 @@ class RetrievedPassage:
     score: float
 
 
-SAMPLE_PASSAGES: List[RetrievedPassage] = [
-    RetrievedPassage(
-        document_id="restatement-contracts",
-        paragraph_id="1",
-        text="Consideration requires a bargained-for exchange where each party incurs a legal detriment.",
-        score=0.92,
-    ),
-    RetrievedPassage(
-        document_id="hadley-v-baxendale",
-        paragraph_id="7",
-        text="Damages for breach are limited to those reasonably foreseeable at the time of contracting.",
-        score=0.88,
-    ),
-    RetrievedPassage(
-        document_id="palsgraf",
-        paragraph_id="3",
-        text="Duty in negligence extends only to those risks reasonably within the zone of danger.",
-        score=0.9,
-    ),
-    RetrievedPassage(
-        document_id="equity-injunctions",
-        paragraph_id="2",
-        text="A preliminary injunction requires likelihood of success, irreparable harm, balance of equities, and public interest favoring relief.",
-        score=0.85,
-    ),
-]
-
-
 class RetrievalService:
-    """Lightweight in-memory retrieval placeholder. Replace with pgvector."""
+    """
+    Retrieval over document chunks using embeddings.
+
+    If pgvector-backed chunks exist in Postgres, they are used for
+    similarity search. Otherwise, this falls back to embedding-based
+    comparison in Python (mainly useful for early development).
+    """
+
+    def __init__(self, gemini_client: Optional[GeminiClient] = None) -> None:
+        self._gemini = gemini_client or GeminiClient()
 
     async def search(self, query: str, *, k: int = 5) -> List[RetrievedPassage]:
-        normalized = query.lower().strip()
-        hits: List[RetrievedPassage] = []
-        for passage in SAMPLE_PASSAGES:
-            text_match = passage.text.lower()
-            if normalized and normalized in text_match:
-                match_score = passage.score + 0.1
-            else:
-                match_score = passage.score
-            hits.append(
+        # Try database-backed retrieval first.
+        results = await self._search_pgvector(query, k=k)
+        if results:
+            return results
+        # Fallback: no chunks in DB yet.
+        return []
+
+    async def _search_pgvector(self, query: str, *, k: int) -> List[RetrievedPassage]:
+        query_vec = await self._gemini.embed_text(
+            model="text-embedding-004",
+            text=query,
+        )
+        async with async_session() as session:  # type: AsyncSession
+            chunks = await self._fetch_chunks(session)
+        if not chunks:
+            return []
+        scores = [self._cosine_similarity(query_vec, chunk.embedding) for chunk in chunks]
+        ranked = sorted(
+            zip(chunks, scores),
+            key=lambda item: item[1],
+            reverse=True,
+        )
+        top: List[RetrievedPassage] = []
+        for chunk, score in ranked[:k]:
+            top.append(
                 RetrievedPassage(
-                    document_id=passage.document_id,
-                    paragraph_id=passage.paragraph_id,
-                    text=passage.text,
-                    score=round(match_score, 3),
+                    document_id=str(chunk.document_id),
+                    paragraph_id=chunk.paragraph_id,
+                    text=chunk.text,
+                    score=score,
                 )
             )
-        hits.sort(key=lambda p: p.score, reverse=True)
-        return hits[:k]
+        return top
+
+    @staticmethod
+    async def _fetch_chunks(session: AsyncSession) -> List[DocumentChunk]:
+        result = await session.execute(select(DocumentChunk))
+        rows = result.scalars().all()
+        return list(rows)
+
+    @classmethod
+    def _cosine_similarity(cls, a: object, b: object) -> float:
+        av = cls._coerce_vector(a)
+        bv = cls._coerce_vector(b)
+        if not av or not bv or len(av) != len(bv):
+            return 0.0
+        dot = sum(x * y for x, y in zip(av, bv))
+        na = sqrt(sum(x * x for x in av))
+        nb = sqrt(sum(y * y for y in bv))
+        if na == 0.0 or nb == 0.0:
+            return 0.0
+        return dot / (na * nb)
+
+    @staticmethod
+    def _coerce_vector(vec: object) -> List[float]:
+        """
+        Accept vectors as list/tuple/memoryview/ndarray and return a plain list of floats.
+        """
+        if vec is None:
+            return []
+        if isinstance(vec, memoryview):
+            return [float(x) for x in vec.tolist()]  # type: ignore[arg-type]
+        if hasattr(vec, "tolist"):
+            try:
+                return [float(x) for x in vec.tolist()]  # type: ignore[arg-type]
+            except Exception:
+                pass
+        if isinstance(vec, (list, tuple)):
+            return [float(x) for x in vec]
+        try:
+            return [float(x) for x in vec]  # type: ignore[arg-type]
+        except Exception:
+            return []

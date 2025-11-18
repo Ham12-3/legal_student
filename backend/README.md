@@ -23,4 +23,8 @@ app/
   services/     # retrieval, agents, learning logic
   models/       # SQLModel ORM entities
   schemas/      # Pydantic request/response models
+docs/
+  api.md        # Human-friendly API documentation
 ```
+
+For a more detailed, “modern docs” style walkthrough of the backend endpoints and roadmap, see `docs/api.md`.

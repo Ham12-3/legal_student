@@ -26,42 +26,79 @@ export default function LibraryPage() {
   };
 
   return (
-    <section className="space-y-4">
-      <header className="space-y-1">
-        <h2 className="text-2xl font-bold">Library</h2>
-        <p className="text-slate-600">Query the retrieval API for cited passages.</p>
+    <section className="space-y-7">
+      <header className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="pill">Library</span>
+          <span className="pill">RAG</span>
+          <span className="pill">Pinpoint citations</span>
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Search the library and preview cited passages.</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Issue spot like a researcher. Queries run through retrieval to return the closest
+            paragraphs with similarity scores.
+          </p>
+        </div>
       </header>
-      <form onSubmit={handleSearch} className="space-y-2">
-        <label className="block text-sm font-semibold text-slate-700">
-          Query
-          <input
-            className="mt-1 w-full rounded-lg border border-slate-300 p-2"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-        <button
-          type="submit"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
-          disabled={loading}
-        >
-          {loading ? "Searching..." : "Search library"}
-        </button>
-      </form>
-      {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      <div className="space-y-2">
-        {results.map((r) => (
-          <div key={`${r.document_id}-${r.paragraph_id}`} className="rounded-xl border border-slate-200 p-3">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold">{r.document_id} ¶{r.paragraph_id}</p>
-              <span className="text-xs text-slate-500">score {r.score}</span>
+
+      <div className="grid gap-5 lg:grid-cols-[0.9fr,1.1fr]">
+        <form onSubmit={handleSearch} className="panel rounded-3xl p-5 lg:p-6 space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">Search</p>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Query RAG for context passages.</h3>
             </div>
-            <p className="text-slate-700">{r.text}</p>
+            <span className="pill">Top 5</span>
           </div>
-        ))}
-        {results.length === 0 && !loading && (
-          <p className="text-sm text-slate-600">No results yet. Try a query above.</p>
-        )}
+          <label className="block text-sm font-semibold text-slate-800 dark:text-slate-100">
+            Query
+            <input
+              className="input-base mt-2"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="foreseeable damages"
+            />
+          </label>
+          <button type="submit" className="btn-primary" disabled={loading}>
+            {loading ? "Searching..." : "Search library"}
+          </button>
+          {error && (
+            <div className="rounded-2xl border border-red-200/80 bg-red-50/80 p-3 text-sm text-red-700 dark:border-red-800/60 dark:bg-red-950/60 dark:text-red-200">
+              {error}
+            </div>
+          )}
+        </form>
+
+        <div className="panel rounded-3xl p-5 lg:p-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Results</h3>
+            <span className="pill">Similarity</span>
+          </div>
+          <div className="mt-3 space-y-3">
+            {results.map((r) => (
+              <div
+                key={`${r.document_id}-${r.paragraph_id}`}
+                className="rounded-2xl border border-white/60 bg-white/70 p-4 shadow-sm backdrop-blur dark:border-white/10 dark:bg-slate-900/70"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    {r.document_id} ¶{r.paragraph_id}
+                  </p>
+                  <span className="rounded-full bg-slate-900/80 px-3 py-1 text-[11px] font-semibold text-white dark:bg-white/10">
+                    score {r.score.toFixed(3)}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{r.text}</p>
+              </div>
+            ))}
+            {results.length === 0 && !loading && (
+              <p className="rounded-2xl border border-dashed border-slate-200/80 bg-white/60 p-4 text-sm text-slate-600 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-200">
+                No results yet. Try a query above.
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

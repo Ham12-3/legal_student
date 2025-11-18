@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { SidebarNav } from "@/components/sidebar-nav";
 import { Providers } from "@/components/theme-provider";
+import { Shell } from "@/components/app-shell";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Legal Student Copilot",
@@ -18,15 +22,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${plusJakarta.variable} ${plusJakarta.className}`}>
         <Providers>
-          <div className="min-h-screen bg-slate-50 text-slate-900">
-            <div className="mx-auto flex max-w-7xl gap-6 px-6 py-6">
-              <SidebarNav />
-              <main className="flex-1 rounded-2xl bg-white p-6 shadow-sm">
-                {children}
-              </main>
+          <div className="min-h-screen bg-app-gradient text-slate-900 dark:text-slate-50">
+            <div className="flex flex-col gap-6 pb-10 pt-6 lg:pt-8">
+              <Shell>{children}</Shell>
             </div>
           </div>
         </Providers>

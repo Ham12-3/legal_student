@@ -15,44 +15,74 @@ export default function AnalyticsPage() {
   }, []);
 
   return (
-    <section className="space-y-4">
-      <header className="space-y-1">
-        <h2 className="text-2xl font-bold">Analytics / Active Learning</h2>
-        <p className="text-slate-600">Snapshot of mastery and recommended next steps.</p>
+    <section className="space-y-7">
+      <header className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="pill">Analytics</span>
+          <span className="pill">Active learning</span>
+          <span className="pill">Signals</span>
+        </div>
+        <div className="space-y-1">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Track mastery and nudge the next best action.</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Snapshot of your progress across topics plus a shortlist of recent attempts and suggested
+            drills.
+          </p>
+        </div>
       </header>
-      {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+
+      {error && (
+        <div className="rounded-2xl border border-red-200/80 bg-red-50/80 p-3 text-sm text-red-700 dark:border-red-800/60 dark:bg-red-950/60 dark:text-red-200">
+          {error}
+        </div>
+      )}
+
       {summary ? (
-        <div className="space-y-3 rounded-2xl border border-slate-200 p-4">
-          <div>
-            <h3 className="text-lg font-semibold">Mastery by topic</h3>
-            <ul className="space-y-1 text-sm text-slate-700">
+        <div className="grid gap-4 lg:grid-cols-[1.1fr,0.9fr]">
+          <div className="panel rounded-3xl p-5 lg:p-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Mastery by topic</h3>
+              <span className="pill">Live</span>
+            </div>
+            <ul className="mt-3 space-y-3">
               {Object.entries(summary.mastery_by_topic).map(([topic, score]) => (
-                <li key={topic} className="flex justify-between">
-                  <span>{topic}</span>
-                  <span className="font-semibold">{Math.round(score * 100)}%</span>
+                <li key={topic} className="space-y-1">
+                  <div className="flex items-center justify-between text-sm text-slate-700 dark:text-slate-200">
+                    <span className="font-semibold text-slate-900 dark:text-white">{topic}</span>
+                    <span>{Math.round(score * 100)}%</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-white/60 shadow-inner dark:bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-brand-500 via-brand-600 to-indigo-700"
+                      style={{ width: `${Math.min(100, Math.round(score * 100))}%` }}
+                    />
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold">Recent attempts</h3>
-            <ul className="list-disc space-y-1 pl-5 text-slate-700">
-              {summary.recent_attempts.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold">Recommended next steps</h3>
-            <ul className="list-disc space-y-1 pl-5 text-slate-700">
-              {summary.recommended_next_steps.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+
+          <div className="panel rounded-3xl p-5 lg:p-6 space-y-4">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent attempts</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                {summary.recent_attempts.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recommended next steps</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                {summary.recommended_next_steps.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       ) : (
-        <p className="text-sm text-slate-600">Loading progress...</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Loading progress...</p>
       )}
     </section>
   );

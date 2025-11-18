@@ -11,8 +11,11 @@ app/api/routes/retrieval.py
 app/api/routes/supervisor.py
 app/api/routes/tutor.py
 app/core/config.py
+app/core/db.py
 app/core/logging.py
+app/ingest/sample_cases.py
 app/models/__init__.py
+app/models/document.py
 app/schemas/__init__.py
 app/schemas/examiner.py
 app/schemas/progress.py

@@ -1,3 +1,4 @@
+import defaultTheme from "tailwindcss/defaultTheme";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -8,13 +9,33 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+      },
       colors: {
         brand: {
-          50: "#eef2ff",
-          100: "#e0e7ff",
-          500: "#4f46e5",
-          600: "#4338ca",
-          900: "#312e81",
+          50: "#f4f2ff",
+          100: "#e7e5ff",
+          200: "#cfc9ff",
+          300: "#b0a5ff",
+          400: "#8b7bff",
+          500: "#6b5cff",
+          600: "#4937f0",
+          700: "#3425c2",
+          800: "#27209a",
+          900: "#1d1a75",
+        },
+        dusk: {
+          50: "#f7f7ff",
+          100: "#e9ecff",
+          200: "#d7def7",
+          300: "#b4c1e8",
+          400: "#7f95cd",
+          500: "#4f6faf",
+          600: "#395796",
+          700: "#2e457c",
+          800: "#263a65",
+          900: "#1f2f53",
         },
       },
     },

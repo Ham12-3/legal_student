@@ -10,6 +10,7 @@ export type TutorResponse = {
     document_id: string;
     paragraph_id: string;
     text: string;
+    url?: string;
   }>;
 };
 

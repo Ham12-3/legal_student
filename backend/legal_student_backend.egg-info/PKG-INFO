@@ -10,6 +10,7 @@ Requires-Dist: pydantic-settings>=2.2.1
 Requires-Dist: sqlmodel>=0.0.18
 Requires-Dist: asyncpg>=0.29.0
 Requires-Dist: psycopg[binary,pool]>=3.1.19
+Requires-Dist: pgvector>=0.3.3
 Requires-Dist: httpx>=0.27.0
 Requires-Dist: python-multipart>=0.0.9
 Requires-Dist: redis>=5.0.4
@@ -46,4 +47,8 @@ app/
   services/     # retrieval, agents, learning logic
   models/       # SQLModel ORM entities
   schemas/      # Pydantic request/response models
+docs/
+  api.md        # Human-friendly API documentation
 ```
+
+For a more detailed, “modern docs” style walkthrough of the backend endpoints and roadmap, see `docs/api.md`.
