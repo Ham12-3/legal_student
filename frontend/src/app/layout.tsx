@@ -26,9 +26,7 @@ export default function RootLayout({
       <body className={`${plusJakarta.variable} ${plusJakarta.className}`}>
         <Providers>
           <div className="min-h-screen bg-app-gradient text-slate-900 dark:text-slate-50">
-            <div className="flex flex-col gap-6 pb-10 pt-6 lg:pt-8">
-              <Shell>{children}</Shell>
-            </div>
+            <Shell>{children}</Shell>
           </div>
         </Providers>
       </body>

@@ -15,12 +15,12 @@ export default function AnalyticsPage() {
   }, []);
 
   return (
-    <section className="space-y-7">
+    <section className="space-y-7 animate-fade-in">
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <span className="pill">Analytics</span>
-          <span className="pill">Active learning</span>
-          <span className="pill">Signals</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Analytics</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Active learning</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Signals</span>
         </div>
         <div className="space-y-1">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Track mastery and nudge the next best action.</h2>
@@ -39,7 +39,7 @@ export default function AnalyticsPage() {
 
       {summary ? (
         <div className="grid gap-4 lg:grid-cols-[1.1fr,0.9fr]">
-          <div className="panel rounded-3xl p-5 lg:p-6">
+          <div className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Mastery by topic</h3>
               <span className="pill">Live</span>
@@ -62,7 +62,7 @@ export default function AnalyticsPage() {
             </ul>
           </div>
 
-          <div className="panel rounded-3xl p-5 lg:p-6 space-y-4">
+          <div className="panel rounded-3xl p-5 lg:p-6 space-y-4 hover:shadow-xl transition-all duration-500">
             <div>
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent attempts</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">

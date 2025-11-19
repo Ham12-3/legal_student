@@ -27,12 +27,12 @@ export default function ReviewPage() {
   };
 
   return (
-    <section className="space-y-7">
+    <section className="space-y-7 animate-fade-in">
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <span className="pill">Supervisor</span>
-          <span className="pill">Partner-style edits</span>
-          <span className="pill">Track revisions</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Supervisor</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Partner-style edits</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Track revisions</span>
         </div>
         <div className="space-y-1">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Drop in a draft, receive smart, actionable review.</h2>
@@ -43,7 +43,7 @@ export default function ReviewPage() {
         </div>
       </header>
 
-      <form onSubmit={handleReview} className="panel rounded-3xl p-5 lg:p-6 space-y-4">
+      <form onSubmit={handleReview} className="panel rounded-3xl p-5 lg:p-6 space-y-4 hover:shadow-xl transition-all duration-500">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">Draft intake</p>
@@ -80,14 +80,14 @@ export default function ReviewPage() {
 
       {result && (
         <div className="grid gap-4 lg:grid-cols-[1.05fr,0.95fr]">
-          <div className="panel rounded-3xl p-5 lg:p-6">
+          <div className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Summary</h3>
               <span className="pill">Supervisor</span>
             </div>
             <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{result.summary}</p>
           </div>
-          <div className="panel rounded-3xl p-5 lg:p-6">
+          <div className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Comments</h3>
               <span className="pill">Severity + status</span>

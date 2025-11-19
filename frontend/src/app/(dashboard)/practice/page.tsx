@@ -47,12 +47,12 @@ export default function PracticePage() {
   };
 
   return (
-    <section className="space-y-7">
+    <section className="space-y-7 animate-fade-in">
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <span className="pill">Examiner</span>
-          <span className="pill">Timed practice</span>
-          <span className="pill">Rubrics as guidance</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Examiner</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Timed practice</span>
+          <span className="pill hover:scale-110 transition-all duration-300 cursor-default">Rubrics as guidance</span>
         </div>
         <div className="space-y-1">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-50">Generate hypos, write fast, get rubric feedback.</h2>
@@ -64,7 +64,7 @@ export default function PracticePage() {
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[1.05fr,0.95fr]">
-        <form onSubmit={handleGenerate} className="panel rounded-3xl p-5 lg:p-6">
+        <form onSubmit={handleGenerate} className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">Fact pattern</p>
@@ -94,7 +94,7 @@ export default function PracticePage() {
         </form>
 
         {factPattern ? (
-          <div className="panel rounded-3xl p-5 lg:p-6">
+          <div className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Fact pattern</h3>
               <span className="pill">Rubric attached</span>
@@ -126,7 +126,7 @@ export default function PracticePage() {
       </div>
 
       {factPattern && (
-        <div className="panel rounded-3xl p-5 lg:p-6">
+        <div className="panel rounded-3xl p-5 lg:p-6 hover:shadow-xl transition-all duration-500">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-300">Your answer</p>

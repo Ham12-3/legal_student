@@ -1,6 +1,7 @@
 export type TutorRequest = {
   question: string;
   topic?: string;
+  use_web_fallback?: boolean;
 };
 
 export type TutorResponse = {
